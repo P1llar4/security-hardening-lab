@@ -1,2 +1,2 @@
-# security-hardening-lab
-Web application security hardening practice lab and audit evidence
+# Security hardening lab
+Loopback-only Python demonstration, not a production server. Generate a local test certificate with `openssl req -x509 -newkey rsa:2048 -nodes -keyout key.pem -out cert.pem -days 1 -subj /CN=localhost -addext subjectAltName=DNS:localhost`. Run `python app.py`. Verify using `curl -I http://localhost:19080/` and `curl --cacert cert.pem -I https://localhost:19443/`. The evidence file contains actual local checks. No default accounts exist. The CI workflow is a proposed configuration and has not run; no full secret scan or dependency audit was executed. Production debug/error behavior is not fully tested. Do not deploy this demo publicly.
